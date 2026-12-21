@@ -1,4 +1,4 @@
-import { Globe, Mountain, Smartphone, Sparkles } from 'lucide-react';
+import { Globe, HeartPulse, Mountain, Smartphone, Sparkles } from 'lucide-react';
 import { ReactNode } from 'react';
 
 export interface Project {
@@ -278,6 +278,70 @@ export const projects: Project[] = [
     ],
     impact:
       '42k+ happy travelers, 4.8/5 average satisfaction, 1300+ trips completed, and a production-ready adventure storefront live at trekon.in.',
+    services: ['Full Stack Web Apps', 'UI/UX Design', 'Performance Engineering', 'Deployment'],
+  },
+  {
+    id: 5,
+    slug: 'shashwat-ivf',
+    title: 'Shashwat IVF',
+    description:
+      'Website for Shashwat IVF & Women’s Hospital, an Ahmedabad fertility centre, covering treatments, doctors, outreach, and consultation booking.',
+    fullDescription:
+      'Shashwat IVF & Women’s Hospital is a fertility and women’s health centre in Ahmedabad with 30+ years of practice. The website brings its treatments, doctors, facilities, patient stories, and outreach work together in one place, and guides couples from first questions to booking a consultation.',
+    image: '/projects/shashwat-ivf.png',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'SEO', 'Responsive UI'],
+    githubUrl: 'https://github.com/chota-jd',
+    liveUrl: 'https://shashwativf.com/',
+    category: 'Healthcare',
+    icon: <HeartPulse className="w-5 h-5" />,
+    color: 'from-teal-600 to-orange-400',
+    stats: '20,000+ Lives Impacted',
+    detailedStats: [
+      { label: 'Lives Impacted', value: '20,000+' },
+      { label: 'Years of Practice', value: '30+' },
+      { label: 'Towns Reached', value: '91+' },
+    ],
+    pillars: [
+      { title: 'Clear Treatments', desc: 'Dedicated information on IVF, IUI, egg freezing, laparoscopy, and more.' },
+      { title: 'Doctor Credibility', desc: 'Profiles covering qualifications, experience, and areas of expertise.' },
+      { title: 'Patient Education', desc: 'Plain-language articles on IVF basics, costs, and choosing a centre.' },
+      { title: 'Easy Contact', desc: 'Consultation booking, call, and directions within easy reach.' },
+    ],
+    process: [
+      { step: '01', title: 'Learn', desc: 'Read about treatments and common fertility questions.' },
+      { step: '02', title: 'Meet', desc: 'Review the doctors, facilities, and patient stories.' },
+      { step: '03', title: 'Locate', desc: 'Find a centre or an outreach location across Gujarat.' },
+      { step: '04', title: 'Book', desc: 'Request a consultation online or call the hospital.' },
+    ],
+    platformInsights: [
+      { label: 'Client', value: 'Shashwat IVF & Women’s Hospital, Ahmedabad' },
+      { label: 'Core Sections', value: 'Services, About, Media & Academics, Success Stories, Blog, Medical Tourism' },
+      { label: 'Locations', value: 'Satellite and Shilaj centres, plus outreach across Gujarat' },
+      { label: 'Primary Action', value: 'Book a consultation' },
+    ],
+    narrative: {
+      overview:
+        'Choosing a fertility centre is a personal decision, so the site puts clear information first. Treatments, doctor profiles, facilities, and testimonials are easy to find, while a milestone timeline shows the hospital’s history since 1997. An outreach map shows where its camps and consultations reach beyond Ahmedabad.',
+      impact:
+        'The site gives the hospital one home for its services, doctors, articles, and community work. Couples can research their options at their own pace and move to a consultation whenever they are ready.',
+    },
+    year: '2026',
+    role: 'Full Stack · Healthcare',
+    challenge:
+      'Present a wide range of sensitive medical services clearly, without overwhelming couples who may be researching fertility care for the first time.',
+    solution:
+      'A structured website with treatment information, doctor profiles, patient stories, and educational articles, with consultation booking available throughout the journey.',
+    features: [
+      'Service information for IVF, IUI, egg freezing, laparoscopy, and women’s health',
+      'Doctor profiles with qualifications and areas of expertise',
+      'Interactive Gujarat outreach map with service locations',
+      'Milestone timeline covering the hospital’s history since 1997',
+      'Patient testimonials and facility gallery',
+      'Blog with fertility guides',
+      'Consultation booking, call, and directions links',
+    ],
+    impact:
+      'A live website at shashwativf.com that brings the hospital’s treatments, doctors, patient education, and outreach together, with a direct path to booking a consultation.',
     services: ['Full Stack Web Apps', 'UI/UX Design', 'Performance Engineering', 'Deployment'],
   },
 ];

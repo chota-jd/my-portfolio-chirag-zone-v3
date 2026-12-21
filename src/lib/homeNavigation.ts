@@ -1,6 +1,29 @@
 export const SKIP_CINEMATIC_INTRO_KEY = 'skipCinematicIntro';
 export const PENDING_SCROLL_HASH_KEY = 'pendingScrollHash';
 
+export const CONTACT_PROJECT_KEY = 'contactProject';
+
+export type ContactProject = { slug: string; title: string };
+
+/** Remember which project a visitor was viewing so the contact form can prefill it. */
+export function setContactProject(project: ContactProject) {
+  if (typeof window === 'undefined') return;
+  sessionStorage.setItem(CONTACT_PROJECT_KEY, JSON.stringify(project));
+}
+
+export function consumeContactProject(): ContactProject | null {
+  if (typeof window === 'undefined') return null;
+  const raw = sessionStorage.getItem(CONTACT_PROJECT_KEY);
+  if (!raw) return null;
+  sessionStorage.removeItem(CONTACT_PROJECT_KEY);
+  try {
+    const value = JSON.parse(raw) as Partial<ContactProject>;
+    return value.slug && value.title ? { slug: value.slug, title: value.title } : null;
+  } catch {
+    return null;
+  }
+}
+
 export function markSkipIntroAndScrollTo(sectionId: string) {
   if (typeof window === 'undefined') return;
   sessionStorage.setItem(SKIP_CINEMATIC_INTRO_KEY, '1');
