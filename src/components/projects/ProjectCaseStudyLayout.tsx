@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { Project } from '@/data/projects';
-import { markSkipIntroAndScrollTo } from '@/lib/homeNavigation';
+import { markSkipIntroAndScrollTo, setContactProject } from '@/lib/homeNavigation';
 
 type ProjectCaseStudyLayoutProps = {
   project: Project;
@@ -49,6 +49,14 @@ export default function ProjectCaseStudyLayout({ project }: ProjectCaseStudyLayo
   const goToHomeProjects = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     markSkipIntroAndScrollTo('projects');
+    router.push('/');
+  };
+
+  // Open the homepage contact form, prefilled with this project.
+  const goToContact = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setContactProject({ slug: project.slug, title: project.title });
+    markSkipIntroAndScrollTo('contact');
     router.push('/');
   };
 
@@ -220,7 +228,11 @@ export default function ProjectCaseStudyLayout({ project }: ProjectCaseStudyLayo
                   <ArrowUpRight size={16} />
                 </a>
               )}
-              <Link href="/#contact" className="pcs-btn pcs-btn-outline pcs-btn-block">
+              <Link
+                href="/#contact"
+                className="pcs-btn pcs-btn-outline pcs-btn-block"
+                onClick={goToContact}
+              >
                 Hire for similar work
               </Link>
             </div>

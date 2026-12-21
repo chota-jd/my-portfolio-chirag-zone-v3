@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Form, Input, message } from 'antd';
 import { MessageCircle, Loader } from 'lucide-react';
 import { saveContactMessage, type ContactFormData } from '@/firebaseConfig';
+import { consumeContactProject, type ContactProject } from '@/lib/homeNavigation';
 
 const { TextArea } = Input;
 
@@ -23,57 +24,36 @@ export default function ContactSection() {
   const [messageApi, contextHolder] = message.useMessage();
 
   const [isClient, setIsClient] = useState(false);
+  /** Set when the visitor arrived from a case study's "Hire for similar work" button. */
+  const [project, setProject] = useState<ContactProject | null>(null);
 
   const onFinish = async (values: ContactFormData) => {
     setIsSubmitting(true);
     try {
-      // Save to Firebase
-      const result = await saveContactMessage(values);
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/chirag.wok@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest',
-          },
-          body: JSON.stringify({
-            name: values.name,
-            email: values.email,
-            Subject: values.subject,
-            Message: values.message,
-            'Submitted At': new Date().toLocaleString(undefined, {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-            }),
-            Browser: typeof navigator !== 'undefined' ? navigator.userAgent : '',
-            _subject: `🔔 New Message from ${values.name}: ${values.subject}`,
-            _replyto: values.email,
-            _template: 'table',
-            _autoresponse: `Hi ${values.name},\n\nThanks for reaching out! I received your message about: ${values.subject}.\n\nI'll get back to you soon.\n\n— Chirag`,
-          }),
-        });
-        if (!res.ok) {
-          const text = await res.text();
-          console.warn('FormSubmit error', res.status, text);
-        } else {
-          const data = await res.json().catch(() => ({}));
-          console.log('FormSubmit response', data);
-        }
-      } catch (emailErr) {
-        console.warn('Email send failed', emailErr);
-      }
+      // Keep a copy in Firebase alongside the email.
+      const saved = saveContactMessage(values).then(
+        (result) => result.success,
+        () => false
+      );
+      const emailed = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, projectSlug: project?.slug }),
+      }).then(
+        (res) => res.ok,
+        () => false
+      );
 
-      if (result.success) {
-        messageApi.success("Message sent successfully! I'll get back to you soon.");
-        setIsSubmitted(true);
-        form.resetFields();
-        setTimeout(() => setIsSubmitted(false), 5000);
-      } else {
-        throw new Error('Failed to save to Firebase');
-      }
+      // Only report failure when the message reached neither place.
+      if (!emailed && !(await saved)) throw new Error('Message was not delivered');
+
+      messageApi.success("Message sent successfully! I'll get back to you soon.");
+      setIsSubmitted(true);
+      form.resetFields();
+      setProject(null);
+      setTimeout(() => setIsSubmitted(false), 5000);
     } catch (error) {
-      console.error('Error saving message:', error);
+      console.error('Error sending message:', error);
       messageApi.error('Failed to send message. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -87,6 +67,17 @@ export default function ContactSection() {
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+    const fromProject = consumeContactProject();
+    if (!fromProject) return;
+    setProject(fromProject);
+    form.setFieldsValue({
+      subject: `Similar work to ${fromProject.title}`,
+      message: `Hi Chirag, I saw your ${fromProject.title} project and I'm looking for something similar.\n\n`,
+    });
+  }, [isClient, form]);
 
   useEffect(() => {
     if (!isClient) return;
