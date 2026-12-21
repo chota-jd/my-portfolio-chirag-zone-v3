@@ -1,4 +1,7 @@
+import JsonLd from '@/components/seo/JsonLd';
 import OfferStack from '@/components/services/OfferStack';
+import { services } from '@/data/services';
+import { buildServicesPageJsonLd } from '@/lib/seo/json-ld';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 
 export const metadata = buildPageMetadata({
@@ -42,6 +45,7 @@ const questions = [
 export default function ServicesPage() {
   return (
     <main className="offer-page relative min-h-screen bg-paper text-ink">
+      <JsonLd data={buildServicesPageJsonLd({ services, faqs: questions })} />
       <header className="offer-page-head">
         <h1 className="offer-page-title">
           What I <span className="other-accent">offer.</span>

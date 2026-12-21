@@ -4,6 +4,7 @@ import { metadata as studioMetadata, viewport as studioViewport } from 'next-san
 export const metadata: Metadata = {
   ...studioMetadata,
   title: 'Portfolio Blog Studio',
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

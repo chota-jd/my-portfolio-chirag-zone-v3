@@ -53,6 +53,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             publishedAt: post.publishedAt,
             author: post.author,
             imageUrl: ogImageUrl,
+            keywords: post.seo?.keywords?.filter(Boolean),
+            categories: post.categories?.map((cat) => cat.title).filter(Boolean),
           }),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },

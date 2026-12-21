@@ -50,6 +50,9 @@ export default async function ProductSlugLayout({ children, params }: LayoutProp
             slug: product.slug,
             image: product.image,
             productLink: product.productLink,
+            category: product.category,
+            technologies: product.technologies,
+            features: product.pillars?.map((pillar) => pillar.title),
           }),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 
 import {
+  BING_SITE_VERIFICATION,
   DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_HEIGHT,
   DEFAULT_OG_IMAGE_WIDTH,
   GOOGLE_SITE_VERIFICATION,
+  SITE_ALTERNATE_NAME,
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
   SITE_NAME,
@@ -107,7 +109,20 @@ export function buildRootMetadata(): Metadata {
     keywords: SITE_KEYWORDS,
     authors: [{ name: SITE_NAME, url: SITE_URL }],
     creator: SITE_NAME,
-    alternates: { canonical: SITE_URL },
+    publisher: SITE_NAME,
+    applicationName: `${SITE_NAME} (${SITE_ALTERNATE_NAME})`,
+    category: 'Technology',
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
+    alternates: {
+      canonical: SITE_URL,
+      types: {
+        'text/plain': [{ url: absoluteUrl('/llms.txt'), title: 'LLM Context' }],
+      },
+    },
     openGraph: {
       type: 'website',
       locale: 'en_US',
@@ -134,8 +149,15 @@ export function buildRootMetadata(): Metadata {
         'max-snippet': -1,
       },
     },
-    ...(GOOGLE_SITE_VERIFICATION
-      ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+    ...(GOOGLE_SITE_VERIFICATION || BING_SITE_VERIFICATION
+      ? {
+          verification: {
+            ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+            ...(BING_SITE_VERIFICATION
+              ? { other: { 'msvalidate.01': BING_SITE_VERIFICATION } }
+              : {}),
+          },
+        }
       : {}),
   };
 }

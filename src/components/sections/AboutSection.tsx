@@ -112,7 +112,7 @@ export default function AboutSection() {
         </div>
 
         <div className="about-btn">
-          <ChrHover text="Info🡺" href="#contact" aria-label="En savoir plus sur moi" />
+          <ChrHover text="Info🡺" href="#contact" aria-label="Learn more about Chirag Prajapati" />
         </div>
 
         <div className="about-photo-wrap" id="about-photo-wrap">

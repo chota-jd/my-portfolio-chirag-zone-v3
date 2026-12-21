@@ -50,6 +50,9 @@ export default async function ProjectSlugLayout({ children, params }: LayoutProp
             slug: project.slug,
             image: project.image,
             liveUrl: project.liveUrl,
+            category: project.category,
+            technologies: project.technologies,
+            year: project.year,
           }),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
