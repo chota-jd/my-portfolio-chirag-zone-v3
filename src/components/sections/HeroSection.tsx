@@ -106,6 +106,9 @@ export default function HeroSection() {
                   <span className="status-dot"></span>
                   <span className="status-text">Status: Available Global</span>
                 </div>
+                <a href="#services" className="hero-support">
+                  <strong>24/7</strong> Night support too, when no one else answers.
+                </a>
               </div>
             </div>
           </div>

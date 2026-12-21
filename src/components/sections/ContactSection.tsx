@@ -6,7 +6,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Form, Input, message } from 'antd';
 import { MessageCircle, Loader } from 'lucide-react';
 import { saveContactMessage, type ContactFormData } from '@/firebaseConfig';
-import { consumeContactProject, type ContactProject } from '@/lib/homeNavigation';
+import {
+  CONTACT_PREFILL_EVENT,
+  consumeContactProject,
+  type ContactPrefill,
+  type ContactProject,
+} from '@/lib/homeNavigation';
 
 const { TextArea } = Input;
 
@@ -78,6 +83,20 @@ export default function ContactSection() {
       message: `Hi Chirag, I saw your ${fromProject.title} project and I'm looking for something similar.\n\n`,
     });
   }, [isClient, form]);
+
+  // "Ask about this" links in the services section.
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const { subject, message } = (event as CustomEvent<ContactPrefill>).detail;
+      setProject(null);
+      // Never replace a message the visitor has written themselves.
+      const keepMessage = form.isFieldTouched('message') && form.getFieldValue('message');
+      // setFieldsValue, not setFieldValue: the latter logs a false "circular references" warning.
+      form.setFieldsValue(keepMessage ? { subject } : { subject, message });
+    };
+    window.addEventListener(CONTACT_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(CONTACT_PREFILL_EVENT, onPrefill);
+  }, [form]);
 
   useEffect(() => {
     if (!isClient) return;

@@ -24,6 +24,15 @@ export function consumeContactProject(): ContactProject | null {
   }
 }
 
+export const CONTACT_PREFILL_EVENT = 'contact:prefill';
+
+export type ContactPrefill = { subject: string; message: string };
+
+/** Fill the contact form from elsewhere on the homepage. */
+export function prefillContact(prefill: ContactPrefill) {
+  window.dispatchEvent(new CustomEvent<ContactPrefill>(CONTACT_PREFILL_EVENT, { detail: prefill }));
+}
+
 export function markSkipIntroAndScrollTo(sectionId: string) {
   if (typeof window === 'undefined') return;
   sessionStorage.setItem(SKIP_CINEMATIC_INTRO_KEY, '1');

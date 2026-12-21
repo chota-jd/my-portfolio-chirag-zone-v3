@@ -10,6 +10,7 @@ import HeroSection from '@/components/sections/HeroSection';
 import AboutSection from '@/components/sections/AboutSection';
 import IndustriesSection from '@/components/sections/IndustriesSection';
 import TechStackSection from '@/components/sections/TechStackSection';
+import ServicesSection from '@/components/sections/ServicesSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import ProductsSection from '@/components/sections/ProductsSection';
@@ -116,6 +117,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
       { id: 'about', name: 'About' },
       { id: 'industries', name: 'Industries' },
       { id: 'skills', name: 'Skills' },
+      { id: 'services', name: 'Services' },
       { id: 'experience', name: 'Experience' },
       { id: 'projects', name: 'Projects' },
       { id: 'products', name: 'Products' },
@@ -288,6 +290,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         <AboutSection />
         <IndustriesSection />
         <TechStackSection />
+        <ServicesSection />
         <ExperienceSection />
         <ProjectsSection />
         <ProductsSection showPageLink />

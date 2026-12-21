@@ -1,4 +1,4 @@
-import { FileText, Users, Lock, Bot, BookOpen, Bookmark, StickyNote, Trophy } from 'lucide-react';
+import { FileText, Lock, Bot, Bookmark, StickyNote, Trophy } from 'lucide-react';
 import { ReactNode } from 'react';
 
 export interface Product {
@@ -105,43 +105,6 @@ export const products: Product[] = [
     }
   },
   {
-    id: 2,
-    slug: 'felloz',
-    title: 'Felloz',
-    description: 'A platform that turns work into community. Connect teams, share context, and collaborate in a space designed for how people work.',
-    fullDescription: 'Felloz is a culture-first collaboration platform designed to bridge the gap between productivity and community. It provides teams with the tools to share context, celebrate wins, and build a unified workspace that feels like home.',
-    image: 'https://myfelloz.com/felloz-og-image.png',
-    productLink: 'https://myfelloz.com/',
-    thumbnailImage: 'https://myfelloz.com/felloz-og-image.png',
-    technologies: ['React', 'Node.js', 'Socket.io', 'PostgreSQL'],
-    category: 'Team Collaboration',
-    icon: <Users className="w-5 h-5" />,
-    color: 'from-orange-500 to-pink-500',
-    role: 'Core UI Engineer',
-    pillars: [
-      { title: 'Team Collaboration', desc: 'Real-time tools for synchronous and asynchronous team interaction.' },
-      { title: 'Community Workflows', desc: 'Workflows designed to foster engagement and shared ownership.' },
-      { title: 'Context Sharing', desc: 'Keep everyone aligned with centralized project context and history.' },
-      { title: 'Modern Design', desc: 'A sleek, intuitive interface that prioritizes user experience and focus.' }
-    ],
-    process: [
-      { step: '01', title: 'Onboard Teams', desc: 'Create shared spaces and invite teams into role-based collaboration hubs.' },
-      { step: '02', title: 'Organize Context', desc: 'Centralize updates, decisions, and references so work stays searchable.' },
-      { step: '03', title: 'Collaborate Live', desc: 'Use real-time communication and activity streams to reduce coordination lag.' },
-      { step: '04', title: 'Sustain Culture', desc: 'Encourage recognition, rituals, and transparent ownership across projects.' }
-    ],
-    platformInsights: [
-      { label: 'Product Position', value: 'Culture-first collaboration platform for modern distributed teams' },
-      { label: 'Core Value', value: 'Keeps people aligned on both task execution and team context' },
-      { label: 'Interaction Model', value: 'Persistent shared spaces with synchronous and async workflows' },
-      { label: 'Outcome', value: 'Stronger cross-team clarity and healthier collaboration habits' }
-    ],
-    narrative: {
-      overview: 'Felloz focuses on the missing layer between productivity tools and human collaboration: shared context. The platform is designed so teams can communicate, track progress, and preserve institutional memory without scattering information across disconnected tools. Its UX emphasizes clarity and ease, making daily collaboration feel natural instead of heavy.',
-      impact: 'By reducing context switching and making decisions traceable, Felloz helps teams maintain momentum even as projects scale. The result is not only better operational coordination, but also a stronger sense of ownership and community across departments.'
-    }
-  },
-  {
     id: 3,
     slug: 'uncloud',
     title: 'UnCloud',
@@ -213,43 +176,6 @@ export const products: Product[] = [
     narrative: {
       overview: 'Clef is built for enterprises that want to operationalize AI without compromising governance. Instead of treating compliance as an afterthought, the product embeds policy and safety controls into the core request lifecycle. This helps teams adopt AI tools confidently, even in regulated environments where auditability and control are mandatory.',
       impact: 'By centralizing policy enforcement and monitoring, Clef reduces the gap between experimentation and production adoption. Teams can move faster with AI because leadership and risk functions have stronger visibility into how models are being used across the organization.'
-    }
-  },
-  {
-    id: 5,
-    slug: 'quinto-learn',
-    title: 'Quinto Learn',
-    description: 'A new-generation learning platform with a personal AI guide always ready to help you go deeper.',
-    fullDescription: 'Quinto Learn reimagines education through AI-driven personalization. With a 24/7 personal AI tutor and interactive lessons, it helps learners master complex subjects at their own pace.',
-    image: 'https://quintolearn.com/opengraph.jpg',
-    productLink: 'https://quintolearn.com/',
-    thumbnailImage: 'https://quintolearn.com/opengraph.jpg',
-    technologies: ['EdTech', 'AI Tutor', 'Next.js', 'GraphQL'],
-    category: 'Education Tech',
-    icon: <BookOpen className="w-5 h-5" />,
-    color: 'from-blue-500 to-indigo-500',
-    role: 'Frontend Architect',
-    pillars: [
-      { title: 'AI-Generated Courses', desc: 'Dynamic curriculum creation based on learner goals and pace.' },
-      { title: '24/7 AI Guide', desc: 'An intelligent tutor available around the clock to answer questions.' },
-      { title: 'Interactive Lessons', desc: 'Gamified and immersive learning experiences to improve retention.' },
-      { title: 'Live Web Search', desc: 'Integrate real-time information into the learning process.' }
-    ],
-    process: [
-      { step: '01', title: 'Set Goals', desc: 'Learners define targets, skill levels, and preferred pacing strategies.' },
-      { step: '02', title: 'Generate Path', desc: 'AI assembles personalized modules and recommends a learning sequence.' },
-      { step: '03', title: 'Learn Interactively', desc: 'Complete guided lessons with contextual help from the AI tutor.' },
-      { step: '04', title: 'Reinforce & Advance', desc: 'Use feedback loops to deepen mastery and unlock next learning tracks.' }
-    ],
-    platformInsights: [
-      { label: 'Learning Model', value: 'AI-personalized, goal-driven, and continuously adaptive' },
-      { label: 'Mentorship Layer', value: '24/7 tutor support for contextual explanations and follow-ups' },
-      { label: 'Engagement Style', value: 'Interactive modules with real-time content enrichment' },
-      { label: 'Outcome', value: 'Higher learner confidence and stronger knowledge retention' }
-    ],
-    narrative: {
-      overview: 'Quinto Learn rethinks digital education around personalization and continuity. Rather than one-size-fits-all curriculum structures, the experience adapts to each learner’s intent, pace, and comprehension level. The AI guide is integrated as an active support layer, helping users move past confusion at the moment it appears.',
-      impact: 'This approach makes learning more resilient for both beginners and advanced learners, because progress is tied to understanding, not just content completion. Over time, the platform supports deeper skill development with less drop-off across longer learning journeys.'
     }
   },
   {

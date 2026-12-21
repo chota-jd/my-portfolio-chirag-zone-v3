@@ -28,10 +28,10 @@ module.exports = {
         border: 'rgb(var(--ink-rgb) / 0.12)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        serif: ['var(--font-instrument-serif)', 'Times New Roman', 'serif'],
-        display: ['var(--font-instrument-serif)', 'Times New Roman', 'serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+        sans: ['var(--font-inter, "Inter")', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        serif: ['var(--font-instrument-serif, "Instrument Serif")', 'Times New Roman', 'serif'],
+        display: ['var(--font-instrument-serif, "Instrument Serif")', 'Times New Roman', 'serif'],
+        mono: ['var(--font-geist-mono, "Geist Mono")', 'monospace'],
       },
       animation: {
         'gradient-shift': 'gradient-shift 8s ease infinite',
