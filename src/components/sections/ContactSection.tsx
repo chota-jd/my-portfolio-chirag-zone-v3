@@ -8,6 +8,7 @@ import { MessageCircle, Loader } from 'lucide-react';
 import { saveContactMessage, type ContactFormData } from '@/firebaseConfig';
 import {
   CONTACT_PREFILL_EVENT,
+  consumeContactPrefill,
   consumeContactProject,
   type ContactPrefill,
   type ContactProject,
@@ -75,6 +76,8 @@ export default function ContactSection() {
 
   useEffect(() => {
     if (!isClient) return;
+    const prefill = consumeContactPrefill();
+    if (prefill) form.setFieldsValue(prefill);
     const fromProject = consumeContactProject();
     if (!fromProject) return;
     setProject(fromProject);

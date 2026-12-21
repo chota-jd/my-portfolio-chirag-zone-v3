@@ -178,6 +178,8 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
           start: 'top bottom',
           endTrigger: `#${sections[sections.length - 1].id}`,
           end: 'bottom bottom',
+          // Measure last: the pinned sections inside this range add scroll distance.
+          refreshPriority: -1,
           onUpdate: (self) => {
             const progress = self.progress;
 
@@ -220,9 +222,9 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
 
             const activeSectionId = sections[activeIdx]?.id;
 
-            // Smoothly hide the scroll timeline and percentage indicator in the Products and Blog sections
+            // Smoothly hide the scroll timeline and percentage indicator in the Blog section, where cards run to the edge,
             // to avoid layout overlaps on laptops (just like at the top/bottom of the page)
-            if (progress <= 0 || progress >= 0.9 || activeSectionId === 'products' || activeSectionId === 'blog') {
+            if (progress <= 0 || progress >= 0.9 || activeSectionId === 'blog') {
               timeline.classList.remove('visible');
               pctEl.classList.remove('visible');
             } else {

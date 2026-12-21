@@ -1,4 +1,4 @@
-import { FileText, Lock, Bot, Bookmark, StickyNote, Trophy } from 'lucide-react';
+import { FileText, Lock, Bookmark, StickyNote, Trophy } from 'lucide-react';
 import { ReactNode } from 'react';
 
 export interface Product {
@@ -139,43 +139,6 @@ export const products: Product[] = [
     narrative: {
       overview: 'UnCloud is intentionally built for users who care about privacy but still need daily productivity tools. Every key interaction is designed around local execution, so sensitive files remain on the device by default. This design decision makes the product especially relevant for users handling personal, legal, or business-critical content.',
       impact: 'The platform demonstrates that convenience and privacy do not have to be trade-offs. By removing account barriers and server-side dependencies, UnCloud provides quick utility access while preserving trust, which is often the deciding factor for privacy-conscious users.'
-    }
-  },
-  {
-    id: 4,
-    slug: 'clef',
-    title: 'Clef',
-    description: 'Governed AI that keeps your organization in control. Deploy and scale AI with policy, safety, and compliance built-in.',
-    fullDescription: 'Clef provides an enterprise-grade framework for deploying AI models with strict governance and compliance controls. It allows organizations to harness the power of AI while ensuring data safety and ethical standards.',
-    image: 'https://useclef.com/og-image.png',
-    productLink: 'https://useclef.com/',
-    thumbnailImage: 'https://useclef.com/og-image.png',
-    technologies: ['LLM', 'Governance API', 'React', 'AWS'],
-    category: 'Enterprise AI',
-    icon: <Bot className="w-5 h-5" />,
-    color: 'from-cyan-600 to-blue-500',
-    role: 'Full Stack Developer',
-    pillars: [
-      { title: 'Governed Deployment', desc: 'Centralized control over AI model access and usage patterns.' },
-      { title: 'Compliance Controls', desc: 'Automated policy enforcement to meet regulatory requirements.' },
-      { title: 'Org-wide Safety', desc: 'Built-in safeguards against hallucination and data leakage.' },
-      { title: 'Scalable Infrastructure', desc: 'Designed to support high-throughput AI workloads across teams.' }
-    ],
-    process: [
-      { step: '01', title: 'Define Policies', desc: 'Configure usage boundaries, access controls, and compliance constraints.' },
-      { step: '02', title: 'Integrate Models', desc: 'Connect approved AI providers and route requests through governance layers.' },
-      { step: '03', title: 'Monitor Usage', desc: 'Track prompts, responses, and policy events with centralized visibility.' },
-      { step: '04', title: 'Scale Safely', desc: 'Expand AI adoption across teams with consistent enforcement controls.' }
-    ],
-    platformInsights: [
-      { label: 'Primary Focus', value: 'Enterprise AI governance and policy-first deployment controls' },
-      { label: 'Best For', value: 'Organizations with compliance-sensitive AI adoption roadmaps' },
-      { label: 'Risk Controls', value: 'Guardrails against leakage, misuse, and non-compliant behavior' },
-      { label: 'Outcome', value: 'Faster AI rollout with auditable and safer operating boundaries' }
-    ],
-    narrative: {
-      overview: 'Clef is built for enterprises that want to operationalize AI without compromising governance. Instead of treating compliance as an afterthought, the product embeds policy and safety controls into the core request lifecycle. This helps teams adopt AI tools confidently, even in regulated environments where auditability and control are mandatory.',
-      impact: 'By centralizing policy enforcement and monitoring, Clef reduces the gap between experimentation and production adoption. Teams can move faster with AI because leadership and risk functions have stronger visibility into how models are being used across the organization.'
     }
   },
   {

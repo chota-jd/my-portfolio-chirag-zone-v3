@@ -358,6 +358,7 @@ export default function Footer() {
 
   const primaryNavLinks = [
     { label: 'Home', href: '/' },
+    { label: 'What I offer', href: '/services' },
     { label: 'About', href: homeSectionHref('about') },
     { label: 'Contact', href: homeSectionHref('contact') },
   ] as const;

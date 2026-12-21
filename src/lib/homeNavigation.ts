@@ -28,9 +28,32 @@ export const CONTACT_PREFILL_EVENT = 'contact:prefill';
 
 export type ContactPrefill = { subject: string; message: string };
 
-/** Fill the contact form from elsewhere on the homepage. */
+const CONTACT_PREFILL_KEY = 'contactPrefill';
+
+/**
+ * Fill the contact form. On the homepage the form updates at once; from other
+ * pages the text is kept and the homepage opens at the form.
+ */
 export function prefillContact(prefill: ContactPrefill) {
+  if (window.location.pathname !== '/') {
+    sessionStorage.setItem(CONTACT_PREFILL_KEY, JSON.stringify(prefill));
+    markSkipIntroAndScrollTo('contact');
+    return;
+  }
   window.dispatchEvent(new CustomEvent<ContactPrefill>(CONTACT_PREFILL_EVENT, { detail: prefill }));
+}
+
+export function consumeContactPrefill(): ContactPrefill | null {
+  if (typeof window === 'undefined') return null;
+  const raw = sessionStorage.getItem(CONTACT_PREFILL_KEY);
+  if (!raw) return null;
+  sessionStorage.removeItem(CONTACT_PREFILL_KEY);
+  try {
+    const { subject, message } = JSON.parse(raw) as Partial<ContactPrefill>;
+    return subject && message ? { subject, message } : null;
+  } catch {
+    return null;
+  }
 }
 
 export function markSkipIntroAndScrollTo(sectionId: string) {
