@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics, Analytics } from "firebase/analytics";
 import { getFirestore, serverTimestamp, doc, getDoc, updateDoc, arrayUnion, setDoc, Timestamp } from "firebase/firestore";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -17,11 +16,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-let analytics: Analytics | undefined;
-if (typeof window !== 'undefined') {
-  analytics = getAnalytics(app);
-}
-
+// Google Analytics is loaded once, in src/app/layout.tsx.
 const db = getFirestore(app);
 
 export interface ContactFormData {
@@ -72,4 +67,4 @@ export const saveContactMessage = async (formData: ContactFormData) => {
 };
 
 
-export { app, analytics, db };
+export { app, db };
